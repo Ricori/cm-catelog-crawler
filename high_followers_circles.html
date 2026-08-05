@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高粉丝社团一览（非コスプレ・Twitter&gt;20万）</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#fff; --line:#e2e5ea; --fg:#1a1d21; --muted:#697180;
+  --accent:#1d9bf0; --accent-soft:#e8f5fe; --chip:#eef0f4;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#15171a; --panel:#1d2024; --line:#2e3339; --fg:#e6e8ea; --muted:#98a0ad;
+    --accent:#4db8ff; --accent-soft:#132733; --chip:#282d33;
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font:14px/1.5 "Hiragino Sans","Yu Gothic UI","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg); color:var(--fg);
+  display:flex; flex-direction:column; height:100vh; overflow:hidden;
+}
+header{
+  flex:0 0 auto;
+  padding:14px 20px; background:var(--panel); border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+}
+h1{font-size:16px;margin:0;font-weight:600;white-space:nowrap}
+h1 small{font-weight:400;color:var(--muted);margin-left:8px}
+.grow{flex:1}
+.search{position:relative;min-width:220px}
+.search input{
+  width:100%; padding:8px 12px; border:1px solid var(--line);
+  border-radius:8px; background:var(--bg); color:var(--fg);
+}
+.search input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.status{color:var(--muted);font-size:12px;white-space:nowrap}
+main{flex:1 1 auto; overflow:auto; padding:16px 20px}
+.tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+thead th{
+  position:sticky; top:0; background:var(--panel); z-index:4;
+  text-align:left; padding:10px 12px; font-size:12px; color:var(--muted);
+  border-bottom:1px solid var(--line); cursor:pointer; white-space:nowrap; user-select:none;
+}
+thead th:hover{color:var(--accent)}
+thead th.sorted::after{content:" \25BC"; font-size:9px}
+thead th.sorted.asc::after{content:" \25B2"; font-size:9px}
+tbody td{padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--chip)}
+.name{font-weight:600}
+.muted{color:var(--muted)}
+.genre-chip{
+  display:inline-block; padding:2px 8px; border-radius:999px; background:var(--chip);
+  font-size:12px; color:var(--muted); white-space:nowrap;
+}
+.followers{font-variant-numeric:tabular-nums; font-weight:600}
+.tw-btn{
+  display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px;
+  background:var(--accent-soft); color:var(--accent); text-decoration:none; font-weight:600;
+  border:1px solid transparent; white-space:nowrap;
+}
+.tw-btn:hover{border-color:var(--accent)}
+.tw-btn svg{width:14px;height:14px;fill:currentColor}
+.detail-link{color:var(--muted); text-decoration:none; font-size:12px}
+.detail-link:hover{color:var(--accent); text-decoration:underline}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.clip{
+  display:block; max-width:260px; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; cursor:default;
+}
+.clip.tags{max-width:220px}
+</style>
+</head>
+<body>
+<header>
+  <h1>高粉丝社团一览<small>ジャンル≠コスプレ・Twitter粉丝数&gt;20万・共 87 组</small></h1>
+  <div class="grow"></div>
+  <div class="search">
+    <input id="q" type="text" placeholder="搜索 社团名 / 作者名 / ジャンル ...">
+  </div>
+  <div class="status" id="status"></div>
+</header>
+<main>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-key="name">社团名</th>
+          <th data-key="writer">作者名</th>
+          <th data-key="genre">ジャンル</th>
+          <th data-key="location">日 / 位置</th>
+          <th>简介</th>
+          <th>标签</th>
+          <th data-key="followers" class="sorted">Twitter 粉丝数</th>
+          <th>Twitter</th>
+          <th>详情</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="empty" style="display:none">没有匹配的社团</div>
+  </div>
+</main>
+<script>
+const DATA = [{"name":"さしみねこ屋","writer":"ももこ","genre":"VTuber","day":"1","location":"土-東Ａ34ab","desc":"","tags":"","followers":1057143,"handle":"momoco_haru","twitter":"https://twitter.com/momoco_haru","detail":"https://webcatalog.circle.ms/circle/23000228"},{"name":"Fatalpulse","writer":"朝凪","genre":"男性向","day":"2","location":"日-東ア05ab","desc":"成年向けオリジナル漫画の他、アニメ・ゲームを題材にハードコアな男性向け二次創作を行っています。","tags":"","followers":760791,"handle":"Victim_Girls","twitter":"https://twitter.com/Victim_Girls","detail":"https://webcatalog.circle.ms/circle/23017949"},{"name":"Rin☆Yuu","writer":"リン☆ユウ","genre":"VTuber","day":"1","location":"土-東Ａ22ab","desc":"ホロライブ\n新刊　雪花ラミィメインイラスト本\n新規　雪花ラミィ会場限定グッズセット\n新規　雪花ラミィグッズなど配布予定です。\nその他オリジナル、二次創作も予定。","tags":"","followers":724469,"handle":"rin7914","twitter":"https://twitter.com/rin7914","detail":"https://webcatalog.circle.ms/circle/23008030"},{"name":"みいむい","writer":"カンザリン","genre":"男性向","day":"2","location":"日-東Ａ07ab","desc":"イラストレーター兼vtuberとして活動しています！\n\nイラストブックやグッズなど予定しまてます！\nよろしくお願いします！","tags":"","followers":657719,"handle":"kanzarinsan","twitter":"https://twitter.com/kanzarinsan","detail":"https://webcatalog.circle.ms/circle/23000974"},{"name":"おもちやさん","writer":"かかげ","genre":"VTuber","day":"1","location":"土-東Ａ29ab","desc":"かかげ個人によるホロライブのイラスト本。","tags":"グランブルーファンタジー 　ホロライブ","followers":638713,"handle":"kakage0904","twitter":"https://twitter.com/kakage0904","detail":"https://webcatalog.circle.ms/circle/23012928"},{"name":"リンゴヤ","writer":"あるぷ","genre":"男性向","day":"2","location":"日-東ア06ab","desc":"成人向け漫画","tags":"","followers":629898,"handle":"alp315","twitter":"https://twitter.com/alp315","detail":"https://webcatalog.circle.ms/circle/23024662"},{"name":"アニマルマシーン","writer":"しま原 / 40原 40hara","genre":"創作（少年）","day":"2","location":"日-西め26ab","desc":"主にコミケ等でオリジナルイラスト本を出していました。\nTwitterで投稿している『うちのねこが女の子でかわいい』や『嫌な顔されながらおパンツ見せてもらいたい』シリーズの本出しております！\n\n#Kinako #40hara #osakana","tags":"40hara、40原、Kinako、osakana、アニメ、イラスト、うちのねこが女の子でかわいい、きなこ、ブルーアーカイブ、ブルアカ、擬人化、嫌な顔されながらおパンツ見せてもらいたい、嫌パン、創作、男性向け、男性向け、ブルーアーカイブ、猫","followers":613513,"handle":"40hara","twitter":"https://twitter.com/40hara","detail":"https://webcatalog.circle.ms/circle/23004187"},{"name":"天然水道水","writer":"パセリ","genre":"VTuber","day":"1","location":"土-東Ａ20ab","desc":"フルカラーイラスト中心になります。","tags":"創作、二次創作","followers":585204,"handle":"Parsley_F","twitter":"https://twitter.com/Parsley_F","detail":"https://webcatalog.circle.ms/circle/23018109"},{"name":"儒宅 Ruzhai","writer":"儒宅 Ruzhai","genre":"ゲーム（ネット・ソーシャル）","day":"1","location":"土-西め58ab","desc":"https://www.pixiv.net/users/12539859","tags":"","followers":569885,"handle":"Ruzhai0609","twitter":"https://twitter.com/Ruzhai0609","detail":"https://webcatalog.circle.ms/circle/23007409"},{"name":"ワダメモ","writer":"ワダアルコ","genre":"TYPE-MOON","day":"1","location":"土-東ア64ab","desc":"折本無料配布予定です～","tags":"","followers":555846,"handle":"tsubuanfes","twitter":"https://twitter.com/tsubuanfes","detail":"https://webcatalog.circle.ms/circle/23023007"},{"name":"MIGNON WORKS","writer":"mignon","genre":"男性向","day":"2","location":"日-東ア30ab","desc":"ツヤすべおなかをテーマに肌多めの成人向けフルカラーイラスト本をつくっています。","tags":"オリジナル","followers":544691,"handle":"mignon","twitter":"https://twitter.com/mignon","detail":"https://webcatalog.circle.ms/circle/23005657"},{"name":"みらくるバーン","writer":"比宮じょーず","genre":"ブルーアーカイブ","day":"1","location":"土-東ア16ab","desc":"前回開催のC107でサークルにお越しくださった皆様お世話になりました。C108、自分自身としては記念すべき10度目の参加となります。\r\n\r\n今回の新刊は心機一転、ブルアカえっくすマンガまとめ①、天童ケイ成人向け本等を頒布予定です。\r\n会場限定の無料配布本も余裕があれば用意する予定です。\r\n２スペースいただけ次第、グッズなども折り込んだ新刊セットを頒布いたします！","tags":"","followers":543433,"handle":"ramune_himiya","twitter":"https://twitter.com/ramune_himiya","detail":"https://webcatalog.circle.ms/circle/23004039"},{"name":"ねこどーなつ＆ハチゴ","writer":"あやみ","genre":"ブルーアーカイブ","day":"1","location":"土-東ア08ab","desc":"可愛くてストーリーがある絵を描いていきたいです!","tags":"","followers":539542,"handle":"ayamy_garubinu","twitter":"https://twitter.com/ayamy_garubinu","detail":"https://webcatalog.circle.ms/circle/23011706"},{"name":"HitenKei","writer":"Hiten","genre":"創作（少年）","day":"2","location":"日-西め45ab","desc":"","tags":"","followers":532216,"handle":"HitenKei","twitter":"https://twitter.com/HitenKei","detail":"https://webcatalog.circle.ms/circle/23007546"},{"name":"Vパン'sエクスタシー","writer":"左藤空気","genre":"男性向","day":"2","location":"日-東ア04ab","desc":"オリジナル変身ヒロイン調教、NTR、悪堕ち物。TS要素も。","tags":"","followers":522796,"handle":"patrietta","twitter":"https://twitter.com/patrietta","detail":"https://webcatalog.circle.ms/circle/23020983"},{"name":"ラジアルエンジン","writer":"ふーみ","genre":"創作（少年）","day":"2","location":"日-西め44ab","desc":"ふーみの個人サークル。オリジナル中心です。","tags":"イラスト、創作","followers":511108,"handle":"fuumiisc","twitter":"https://twitter.com/fuumiisc","detail":"https://webcatalog.circle.ms/circle/23007328"},{"name":"黒蛛白蛛","writer":"Hong、Reina","genre":"ゲーム（ネット・ソーシャル）","day":"1","location":"土-西め69ab","desc":"フルカラー画集","tags":"","followers":508309,"handle":"HongBsWs","twitter":"https://twitter.com/HongBsWs","detail":"https://webcatalog.circle.ms/circle/23004775"},{"name":"Stella Lucia","writer":"ななかぐら","genre":"VTuber","day":"1","location":"土-東Ａ21ab","desc":"キャラデザを担当させて頂いたホロライブの「百鬼あやめ」中心イラスト本を頒布します。","tags":"VTuber、ホロライブ","followers":498672,"handle":"nana_kaguraaa","twitter":"https://twitter.com/nana_kaguraaa","detail":"https://webcatalog.circle.ms/circle/23024384"},{"name":"萌姫連合","writer":"Xin","genre":"男性向","day":"2","location":"日-東Ａ38ab","desc":"C108新刊4冊「カーニバル45」、「カーニバル46」、C108限定「EO35」、C108限定「EO36」、「スリーブセット」、「ラバープレイマット」、「タペストリー」、「抱き枕」、「ビッグアクリルスフィギュア」があります。","tags":"FGO Fate/GrandOrder、R18、オリジナル、ゼンレスゾーンゼロ、ブルアカ、崩壊スターレイル、原神","followers":487703,"handle":"moehime_union","twitter":"https://twitter.com/moehime_union","detail":"https://webcatalog.circle.ms/circle/23015219"},{"name":"おわた社","writer":"わたお","genre":"VTuber","day":"1","location":"土-東Ａ24ab","desc":"","tags":"","followers":479506,"handle":"wait_ar","twitter":"https://twitter.com/wait_ar","detail":"https://webcatalog.circle.ms/circle/23010163"},{"name":"NOVELIZE","writer":"はまけん。","genre":"男性向","day":"2","location":"日-東ア21ab","desc":"『妹が一日一回しか目を合わせてくれない』の妹ちゃん短編マンガ集とイラスト本を出します！\nどうぞよろしくお願いいたします！","tags":"FGO、ぐだ子、マシュ、艦隊これくしょん、曙、第七駆逐隊、潮、抱き枕カバー、漣、朧","followers":470028,"handle":"twdshamano","twitter":"https://twitter.com/twdshamano","detail":"https://webcatalog.circle.ms/circle/23009965"},{"name":"ソーラー","writer":"SOLar","genre":"ブルーアーカイブ","day":"1","location":"土-東ア34ab","desc":"私は『Blue Archive』のR18イラストを制作しているSOLarと申します。主にセット商品を制作し、イベント会場限定の特典として販売しております。時には単品商品も別途販売することがあり、ご購入いただく皆様に、より良い商品をご提供できるよう努めております。今後ともどうぞよろしくお願いいたします。","tags":"","followers":469130,"handle":"SOLar_Bim","twitter":"https://twitter.com/SOLar_Bim","detail":"https://webcatalog.circle.ms/circle/23012762"},{"name":"BETEMIUS","writer":"バシウス","genre":"ウマ娘","day":"1","location":"土-東ア62ab","desc":"主にウマ娘の二次創作を描いています。","tags":"","followers":448816,"handle":"Bacius9","twitter":"https://twitter.com/Bacius9","detail":"https://webcatalog.circle.ms/circle/23007269"},{"name":"ルミノシティ","writer":"かにビーム","genre":"ブルーアーカイブ","day":"1","location":"土-東ア48ab","desc":"ブルアカ本やグッズ、オリジナルB2タペストリーを出す予定です。","tags":"","followers":434065,"handle":"kani_biimu","twitter":"https://twitter.com/kani_biimu","detail":"https://webcatalog.circle.ms/circle/23022322"},{"name":"大陸間弾道少女","writer":"泉彩","genre":"VTuber","day":"1","location":"土-東Ａ35ab","desc":"うちの子の新刊セット、その他グッズも用意する予定です！","tags":"ＲＷＢＹ、Vtuber、イラスト、オリジナル、創作","followers":430135,"handle":"AC______","twitter":"https://twitter.com/AC______","detail":"https://webcatalog.circle.ms/circle/23010951"},{"name":"ゆうひぐも。","writer":"緋月ひぐれ","genre":"ゲーム（ネット・ソーシャル）","day":"1","location":"土-西め47ab","desc":"がんばります！","tags":"","followers":425623,"handle":"Hizukis_","twitter":"https://twitter.com/Hizukis_","detail":"https://webcatalog.circle.ms/circle/23014934"},{"name":"ReDrop","writer":"ReDrop","genre":"TYPE-MOON","day":"1","location":"土-東ア78ab","desc":"新刊はFGOイラスト本とVtuber蒼真なひろさんグッズの予定です。\r\n会場限定のFGO新刊セット(ペーパーバッグ、ラクガキ本、クリアファイルなど)を予定しています。\r\n詳細はX(Twitter)やPixivで随時告知しておりますので、そちらをご確認下さい。","tags":"Fate、FGO、カーマ(Fate)、男性系","followers":416275,"handle":"otmm","twitter":"https://twitter.com/otmm","detail":"https://webcatalog.circle.ms/circle/23006294"},{"name":"えてるな","writer":"りいちゅ","genre":"VTuber","day":"1","location":"土-東Ａ02ab","desc":"コミックマーケットに関する最新情報はX(旧twitter)が一番早いので、ご興味をお持ちの方は是非Xまでよろしくお願いいたします！（XID:rityulate）","tags":"Vtuber、オリジナル","followers":406327,"handle":"rityulate","twitter":"https://twitter.com/rityulate","detail":"https://webcatalog.circle.ms/circle/23003845"},{"name":"5年目の放課後","writer":"カントク","genre":"アニメ（その他）","day":"1","location":"土-南ａ39ab","desc":"制服や下着のイラスト本","tags":"","followers":402355,"handle":"kantoku_5th","twitter":"https://twitter.com/kantoku_5th","detail":"https://webcatalog.circle.ms/circle/23005879"},{"name":"Floralia","writer":"gomzi","genre":"VTuber","day":"1","location":"土-東Ａ26ab","desc":"","tags":"","followers":394560,"handle":"gcmzi","twitter":"https://twitter.com/gcmzi","detail":"https://webcatalog.circle.ms/circle/23015373"},{"name":"AHO-CROSS","writer":"神岡ちろる","genre":"VTuber","day":"1","location":"土-東Ａ36ab","desc":"1次創作、2次創作絵の冊子やグッズを販売。少し幼めな容姿にフェチズムを取り入れたイラストを提供できるよう頑張ります！","tags":"アズールレーン，アズレン、オリジナル　VOICEROID、制服　下着　ふともも","followers":391266,"handle":"kami_shun0505","twitter":"https://twitter.com/kami_shun0505","detail":"https://webcatalog.circle.ms/circle/23023963"},{"name":"TwinBox","writer":"TwinBox","genre":"男性向","day":"2","location":"日-東ア15ab","desc":"オリジナルイラスト本、漫画本と抱き枕カバーを出します。\nグッズ、会場限定本、先着配布予定\n■FANBOX会員様には限定グッズプレゼント予定\n■トレーディング色紙（当たり券つき）\n■全部セットの特典付き\n■先着抽選券","tags":"オリジナル","followers":387857,"handle":"twinbox_tb","twitter":"https://twitter.com/twinbox_tb","detail":"https://webcatalog.circle.ms/circle/23008379"},{"name":"紙切ればさみ","writer":"やすゆき","genre":"VTuber","day":"1","location":"土-東Ａ41ab","desc":"VTuberのイラスト本やグッズです","tags":"Varium、Vtuber、結城さくな、狛犬うめ、創作、領国つかさ","followers":386983,"handle":"yasu00kamiki","twitter":"https://twitter.com/yasu00kamiki","detail":"https://webcatalog.circle.ms/circle/23020213"},{"name":"はむねずこれくしょん","writer":"はむねずこ","genre":"創作（少年）","day":"2","location":"日-西め49ab","desc":"新刊セット出します！！","tags":"","followers":385947,"handle":"nezukonezu32","twitter":"https://twitter.com/nezukonezu32","detail":"https://webcatalog.circle.ms/circle/23016398"},{"name":"ヒラニ","writer":"ぎんハハ","genre":"アニメ（その他）","day":"1","location":"土-南ａ05ab","desc":"ぎんハハです！宜しくお願い致します。","tags":"","followers":385753,"handle":"ginhahaart","twitter":"https://twitter.com/ginhahaart","detail":"https://webcatalog.circle.ms/circle/23013550"},{"name":"いもむすめ。","writer":"荻pote","genre":"ブルーアーカイブ","day":"1","location":"土-東ア07ab","desc":"サークル名を変更いたしました！頒布物や内容の傾向は変化ございません！\n(旧Milky Been!)\nアニメ塗りを基調としたイラスト集や様々なグッズを作っております。","tags":"","followers":381190,"handle":"ogipote","twitter":"https://twitter.com/ogipote","detail":"https://webcatalog.circle.ms/circle/23006045"},{"name":"いどんち","writer":"いど","genre":"ウマ娘","day":"1","location":"土-東ア60ab","desc":"主に四コマ漫画をかいています。","tags":"","followers":375267,"handle":"idonum","twitter":"https://twitter.com/idonum","detail":"https://webcatalog.circle.ms/circle/23000443"},{"name":"Traco　Strawberry","writer":"こうましろ","genre":"VTuber","day":"1","location":"土-東Ａ31ab","desc":"こうましろがサークル主のサークルです。","tags":"","followers":362240,"handle":"itsuwa0815","twitter":"https://twitter.com/itsuwa0815","detail":"https://webcatalog.circle.ms/circle/23012955"},{"name":"tabgraphics","writer":"かんざきひろ","genre":"VTuber","day":"1","location":"土-東Ａ33ab","desc":"ホロライブ関連のイラストをまとめた本など","tags":"その他、創作、男性系","followers":352075,"handle":"kanzakihiro","twitter":"https://twitter.com/kanzakihiro","detail":"https://webcatalog.circle.ms/circle/23022235"},{"name":"ミルクランプ","writer":"トマリ","genre":"VTuber","day":"1","location":"土-東Ａ32ab","desc":"","tags":"","followers":345336,"handle":"ttomarii","twitter":"https://twitter.com/ttomarii","detail":"https://webcatalog.circle.ms/circle/23005279"},{"name":"信虎会","writer":"二代目","genre":"ゲーム（ネット・ソーシャル）","day":"1","location":"土-西め45ab","desc":"原神の成人向け漫画・グッズを頒布予定。","tags":"","followers":344911,"handle":"thesecond1372","twitter":"https://twitter.com/thesecond1372","detail":"https://webcatalog.circle.ms/circle/23012111"},{"name":"無限大","writer":"sune","genre":"ブルーアーカイブ","day":"1","location":"土-東ア13ab","desc":"ブルアカ本とグッズセット、抱き枕カバーやその他グッズなど出します。","tags":"","followers":343813,"handle":"sune_01","twitter":"https://twitter.com/sune_01","detail":"https://webcatalog.circle.ms/circle/23023615"},{"name":"RRR","writer":"りおし","genre":"ブルーアーカイブ","day":"1","location":"土-東ア05ab","desc":"『ブルーアーカイブ』の新刊を頒布します。 \n『コミケ新刊セット』(新刊+新作グッズ+バッグ等)や新作グッズ(Ｔシャツ等)も予定してます。","tags":"ブルーアーカイブ","followers":342613,"handle":"riosi_RRR","twitter":"https://twitter.com/riosi_RRR","detail":"https://webcatalog.circle.ms/circle/23013395"},{"name":"榎屋","writer":"eno","genre":"ブルーアーカイブ","day":"1","location":"土-東ア18ab","desc":"ブルアカや艦これの成人向け漫画や一般向けイラスト本をつくっています。","tags":"Fate、艦これ","followers":342234,"handle":"enosan_Q","twitter":"https://twitter.com/enosan_Q","detail":"https://webcatalog.circle.ms/circle/23025176"},{"name":"m.m.m.","writer":"三輪士郎","genre":"TYPE-MOON","day":"1","location":"土-東ア77ab","desc":"FGO、Fate:Lost Einherjar非公式ファンアート画集　オリジナル漫画＆版権イラスト等","tags":"","followers":335712,"handle":"zi38","twitter":"https://twitter.com/zi38","detail":"https://webcatalog.circle.ms/circle/23025192"},{"name":"ESSENTIA","writer":"藤真拓哉","genre":"男性向","day":"2","location":"日-東Ａ08ab","desc":"アニメ作品中心で活動してます。","tags":"アニメ、ゲーム","followers":334396,"handle":"fujimatakuya","twitter":"https://twitter.com/fujimatakuya","detail":"https://webcatalog.circle.ms/circle/23014100"},{"name":"Orange Maru","writer":"YD、JP06","genre":"男性向","day":"2","location":"日-東ア07ab","desc":"成人向け漫画を中心に活動してます。","tags":"シャニマス、FGO","followers":329022,"handle":"OrangeMaru_","twitter":"https://twitter.com/OrangeMaru_","detail":"https://webcatalog.circle.ms/circle/23000782"},{"name":"ミルクセーキ工房","writer":"ミルクセーキ","genre":"ブルーアーカイブ","day":"1","location":"土-東ア27ab","desc":"新刊はブルアカのお風呂エッチ本、そしてグッズセットを予定しています！","tags":"ロリ、ブルーアーカイブ","followers":318682,"handle":"MilkshakeWork","twitter":"https://twitter.com/MilkshakeWork","detail":"https://webcatalog.circle.ms/circle/23008229"},{"name":"そらねこよほう","writer":"火ノ","genre":"ゲーム（ネット・ソーシャル）","day":"1","location":"土-西め54ab","desc":"崩壊スターレイルのオールキャラ中心でフルカラーイラスト本です。\r\n新刊セット作ります。","tags":"原神","followers":311755,"handle":"soraneko_hino","twitter":"https://twitter.com/soraneko_hino","detail":"https://webcatalog.circle.ms/circle/23011339"},{"name":"Royalみるく","writer":"みこ","genre":"ゲーム（ネット・ソーシャル）","day":"1","location":"土-西め55ab","desc":"フルカラーイラスト集。立体マウスパッド、抱き枕カバー、グッズセット予定。","tags":"","followers":307953,"handle":"m1k0neko","twitter":"https://twitter.com/m1k0neko","detail":"https://webcatalog.circle.ms/circle/23023176"},{"name":"ロブスターの天敵","writer":"サテー","genre":"TYPE-MOON","day":"1","location":"土-東ア74ab","desc":"OAF、１章完結までをカタチにしたものを持っていく予定です。以降の展開も見れるおまけ本などを検討しています。","tags":"FGO、TYPE-MOON","followers":303330,"handle":"syatey_12","twitter":"https://twitter.com/syatey_12","detail":"https://webcatalog.circle.ms/circle/23010501"},{"name":"しらたまこ","writer":"しらたま","genre":"男性向","day":"2","location":"日-東ア65ab","desc":"新刊・グッズセットの予定です。","tags":"","followers":302900,"handle":"shiratamacaron","twitter":"https://twitter.com/shiratamacaron","detail":"https://webcatalog.circle.ms/circle/23002797"},{"name":"ぐり工房","writer":"ぐりこ","genre":"アニメ（その他）","day":"1","location":"土-南ａ04ab","desc":"","tags":"","followers":299710,"handle":"Glico_happy","twitter":"https://twitter.com/Glico_happy","detail":"https://webcatalog.circle.ms/circle/23000395"},{"name":"わんあんどおんりぃ","writer":"殿宮","genre":"ゲーム（ネット・ソーシャル）","day":"1","location":"土-西め73ab","desc":"特にないです","tags":"","followers":298480,"handle":"tonomiya68","twitter":"https://twitter.com/tonomiya68","detail":"https://webcatalog.circle.ms/circle/23005605"},{"name":"vividcolor","writer":"ぽんかん⑧","genre":"創作（少年）","day":"2","location":"日-西あ54ab","desc":"オリジナルもしくは俺ガイル本になります。","tags":"アニメ、オリジナル、ラノベ","followers":295227,"handle":"ponkan_8","twitter":"https://twitter.com/ponkan_8","detail":"https://webcatalog.circle.ms/circle/23004986"},{"name":"あきぺこ","writer":"あきぺこ","genre":"創作（少年）","day":"2","location":"日-西め60ab","desc":"","tags":"","followers":290839,"handle":"akipeko","twitter":"https://twitter.com/akipeko","detail":"https://webcatalog.circle.ms/circle/23020069"},{"name":"まるまgic","writer":"maruma(まるま)","genre":"創作（少年）","day":"2","location":"日-西め33ab","desc":"C108での頒布物は創作オリジナルキャラ「猫宮さん」を中心に新作のイラスト集、新作セット、新作タペストリー、Tシャツ、アクリルスタンドなど。\n他、既刊や既グッズなども持っていく予定です。\n詳しくは頒布物情報をご覧ください！","tags":"JK、Vtuber、イラスト、オリジナル、オリジナル、うちの子、男性向け、けもみみ、フェチ、メイド、ロリ、ロング、一次創作、一次創作誌、女の子、女子高生、制服、制服イラスト集、青春、創作、男性向け、シリーズもの","followers":287986,"handle":"maruma_tw","twitter":"https://twitter.com/maruma_tw","detail":"https://webcatalog.circle.ms/circle/23002872"},{"name":"KARAT","writer":"神慶","genre":"創作（少女）","day":"2","location":"日-西め13ab","desc":"","tags":"Fate/Grand Order、FGO、にじさんじ","followers":282474,"handle":"jinkei_bunny","twitter":"https://twitter.com/jinkei_bunny","detail":"https://webcatalog.circle.ms/circle/23018740"},{"name":"うさぎ号","writer":"ほし","genre":"男性向","day":"2","location":"日-東ア18ab","desc":"オリジナルのフルカラーイラスト本、グッズ作ります！\nけもみみとかロリとかをよく描いています。\nX:@hoshi_u3","tags":"男性向け、オリジナル、けもみみ、ロリ","followers":281563,"handle":"hoshi_u3","twitter":"https://twitter.com/hoshi_u3","detail":"https://webcatalog.circle.ms/circle/23004619"},{"name":"WIREFRAME","writer":"憂姫はぐれ","genre":"VTuber","day":"1","location":"土-東Ａ18ab","desc":"","tags":"Vtuber、イラスト、マンガ","followers":276722,"handle":"yuukihagure","twitter":"https://twitter.com/yuukihagure","detail":"https://webcatalog.circle.ms/circle/23022918"},{"name":"かみしき","writer":"守月史貴","genre":"男性向","day":"2","location":"日-東ア42ab","desc":"夏コミ新刊は、エッチなJKちゃんの年の差エロコメ『おにーさん、私達とお茶しませんかぁ？14』と、超久しぶりに某配信女子さんのエッチな本を予定しています（描き下ろしを加えた新装版総集編）。またご好評のおにお茶全巻セットも頒布します","tags":"オリジナル、JK、エロコメ、イチャらぶ","followers":274222,"handle":"Kamizuki_S1","twitter":"https://twitter.com/Kamizuki_S1","detail":"https://webcatalog.circle.ms/circle/23011454"},{"name":"Blue apple","writer":"marumoru","genre":"ゲーム（ネット・ソーシャル）","day":"1","location":"土-西め33ab","desc":"新刊の原神イラスト集やグッズ、会場限定で新刊セットやアクリルスタンドを頒布する予定です\n少量ですが既刊の搬入も行います\n\n新刊セット（4～５点ほど原神オンリーで制作します。）\nアクリルスタンド9種類（原神・ゼンゼロ）\nを頒布いたします。","tags":"オールキャラ、原神","followers":267131,"handle":"marumoru_ka","twitter":"https://twitter.com/marumoru_ka","detail":"https://webcatalog.circle.ms/circle/23013962"},{"name":"ふれでぃわーくす","writer":"坂崎ふれでぃ","genre":"ウマ娘","day":"1","location":"土-東ア63a","desc":"今回新刊は『史実でウマ娘9』頒布します！\n2025年12月～2026年6月頃にtwitterやニコニコ静画、pixiv等で公開中の\nウマ娘漫画イラストを纏めたフルカラー総集編です!\n競馬豆知識をウマ娘で解説したイラスト&漫画お楽しみに！\n\n余裕あれば過去既刊やアクスタも同時頒布予定","tags":"ウマ娘","followers":264153,"handle":"lunaticmonster","twitter":"https://twitter.com/lunaticmonster","detail":"https://webcatalog.circle.ms/circle/23004197"},{"name":"モクモクセイ","writer":"あかもく","genre":"創作（少年）","day":"2","location":"日-西め52ab","desc":"混じり気のない女の子を描いています！オリジナル創作新刊セットとグッズを出します！\r\n最新情報はBlueskyもしくはXをチェック！","tags":"","followers":261735,"handle":"akmkmk3","twitter":"https://twitter.com/akmkmk3","detail":"https://webcatalog.circle.ms/circle/23003939"},{"name":"オレンジタイル","writer":"とぴあ","genre":"ゲーム（ネット・ソーシャル）","day":"1","location":"土-西め17ab","desc":"可愛い女の子を気の済むままに存分に愛でる。そんなサークルです！","tags":"","followers":252518,"handle":"tpa425","twitter":"https://twitter.com/tpa425","detail":"https://webcatalog.circle.ms/circle/23016481"},{"name":"Frenchletter","writer":"藤崎ひかり","genre":"男性向","day":"2","location":"日-東Ａ24ab","desc":"「しぐれうい」中心のVtuberまとめ本とオリジナル「中堅同人作家ちゃん」18禁本\n会場限定グッズセットもあり。","tags":"Vtuber、しぐれうい、にじさんじ、ホロライブ","followers":251227,"handle":"pedori3","twitter":"https://twitter.com/pedori3","detail":"https://webcatalog.circle.ms/circle/23008406"},{"name":"ぱんのみみ","writer":"ぱん","genre":"男性向","day":"2","location":"日-東ア49ab","desc":"フルカラーイラスト本とグッズを予定しています！","tags":"オリジナル","followers":248672,"handle":"panno_mimi","twitter":"https://twitter.com/panno_mimi","detail":"https://webcatalog.circle.ms/circle/23011301"},{"name":"しゅにち関数","writer":"しゅにち","genre":"男性向","day":"2","location":"日-東ア40ab","desc":"R-18\n新刊モノクロ漫画「クロスマイハート　ツンデレ風紀委員と金髪美少女留学生」\n原作武田弘光、作画しゅにち\nR-18ブルアカ漫画のおまけ本含む新刊セットを用意いたします。\n既刊として、ブルアカアスナ本、ブルアカ総集編、ガチハメSEX指導総集編を用意いたします。","tags":"Fate/GrandOreder、FGO Fate/Grand_Order、ブルーアーカイブ，ブルアカ","followers":247494,"handle":"syunichill_","twitter":"https://twitter.com/syunichill_","detail":"https://webcatalog.circle.ms/circle/23000800"},{"name":"VISTA","writer":"オダワラハコネ","genre":"ウマ娘","day":"1","location":"土-東ア50ab","desc":"ウマ娘　ナリタタイシンメイン　男トレーナー×ナリタタイシン","tags":"ウマ娘　プリティダービー","followers":242380,"handle":"odawarahakone","twitter":"https://twitter.com/odawarahakone","detail":"https://webcatalog.circle.ms/circle/23020502"},{"name":"きのこのみ","writer":"kinokonomi","genre":"男性向","day":"2","location":"日-東ア29ab","desc":"kino・konomiのきのこのみです。萌え絵系のイラストのグッズセット、オリジナルエロ本や全年齢カラーイラスト本など。家庭教師 バニー ギャル オフィスラブ TSF(性転換)けも耳 猫耳 超かぐや姫！の落書き本が間に合えば！","tags":"TSF、ギャル、バニー、Vtuber、ホロライブ、宝鐘マリン、轟はじめ、オリジナル、男性向け、猫耳、両片思い、東方Project","followers":241916,"handle":"konominoco","twitter":"https://twitter.com/konominoco","detail":"https://webcatalog.circle.ms/circle/23008720"},{"name":"アフリカケンネル","writer":"きょうさる","genre":"FC（少女・青年）","day":"1","location":"土-西あ39ab","desc":"過去　艦これ、ぼざろ、シャニマスのギャグ本を出してました。\n今回はぼざろきくりさんの本を制作予定です。","tags":"シャニマス、ぼっちざろっく　、艦これ","followers":240315,"handle":"kyouen2","twitter":"https://twitter.com/kyouen2","detail":"https://webcatalog.circle.ms/circle/23014831"},{"name":"一年戦争","writer":"春夏秋冬 鈴","genre":"ブルーアーカイブ","day":"1","location":"土-東ア01ab","desc":"成人向メインに活動してます。現在の活動ジャンルはブルーアーカイブ、一次創作漫画。","tags":"\"ブルアカ\"、\"ブルーアーカイブ\"、千年戦争アイギス","followers":238578,"handle":"hitotoserinR18","twitter":"https://twitter.com/hitotoserinR18","detail":"https://webcatalog.circle.ms/circle/23002128"},{"name":"ＣＯＯＬ＆ＣＲＥＡＴＥ","writer":"ビートまりお","genre":"東方Project","day":"2","location":"日-西あ36ab","desc":"主に東方アレンジでボーカル物や音ゲー系インスト物のＣＤを出しています。同人誌やグッズもたまに出します。","tags":"","followers":237528,"handle":"beatmario","twitter":"https://twitter.com/beatmario","detail":"https://webcatalog.circle.ms/circle/23014579"},{"name":"Go!Go!King!","writer":"ミト","genre":"創作（少年）","day":"2","location":"日-西め70ab","desc":"創作ケモミミっ子のマンガやイラストを描いています\n人外少女の恋愛漫画、百合漫画","tags":"オリジナル、百合、ケモミミ、ケモミミ","followers":233096,"handle":"mitokuma","twitter":"https://twitter.com/mitokuma","detail":"https://webcatalog.circle.ms/circle/23015548"},{"name":"即席魔王","writer":"梵辛","genre":"創作（少年）","day":"2","location":"日-西め23ab","desc":"一次創作の漫画本を頒布しております","tags":"","followers":229529,"handle":"sokusekimaou","twitter":"https://twitter.com/sokusekimaou","detail":"https://webcatalog.circle.ms/circle/23006079"},{"name":"いちご園","writer":"加川壱互","genre":"VTuber","day":"1","location":"土-東Ａ38ab","desc":"","tags":"","followers":224015,"handle":"plus15","twitter":"https://twitter.com/plus15","detail":"https://webcatalog.circle.ms/circle/23004203"},{"name":"北極大陸","writer":"白クマシェイク","genre":"創作（少年）","day":"2","location":"日-西め72ab","desc":"新刊は「はわわなJKシリーズ」、なんと3冊です!!\nオリジナルキャラクター・はわわちゃん達がコスプレをする第18弾、VSシリーズの特別編、夏休み編などが収録されています。\n色々な姿や表情のはわわちゃんが楽しめます。\nもちろんお約束のはわわ展開もあり！\n超豪華な新刊グッズセットや新作グッズも制作しますので、ぜひぜひサークルスペースまで来てくれたら嬉しいです！","tags":"","followers":223184,"handle":"sirokuma_shake","twitter":"https://twitter.com/sirokuma_shake","detail":"https://webcatalog.circle.ms/circle/23002894"},{"name":"いちごさいず","writer":"なつめえり","genre":"VTuber","day":"1","location":"土-東Ａ44ab","desc":"VTuberなつめえりや娘、友人の本・グッズを出す予定です。","tags":"ご注文はうさぎですか？　プリコネ","followers":222333,"handle":"erisize","twitter":"https://twitter.com/erisize","detail":"https://webcatalog.circle.ms/circle/23023540"},{"name":"無人少女","writer":"梱枝りこ","genre":"男性向","day":"2","location":"日-東ア32ab","desc":"フルカラーのイラスト本総集編です。\nラフ、線画本、漫画本、グッズセットなどです。アクリルスタンド、Tシャツ、抱き枕カバー、ミニ色紙も予定しています。オリジナル中心。","tags":"アニメ、オリジナル、ゲーム、プリコネR、男性向け、ケモ耳、ブルーアーカイブ","followers":217171,"handle":"riko0202","twitter":"https://twitter.com/riko0202","detail":"https://webcatalog.circle.ms/circle/23006941"},{"name":"blossom","writer":"saki","genre":"デジタル（その他）","day":"2","location":"日-西あ04ab","desc":"みくちゃんいっぱい描いてます 一枚一枚可愛く描けてたら嬉しいです","tags":"オリジナル、初音ミク","followers":214376,"handle":"xxxxxsaki","twitter":"https://twitter.com/xxxxxsaki","detail":"https://webcatalog.circle.ms/circle/23000958"},{"name":"オレンジミル","writer":"水あさと","genre":"ブルーアーカイブ","day":"1","location":"土-東ア06ab","desc":"","tags":"ブルーアーカイブ","followers":209453,"handle":"mizuasato","twitter":"https://twitter.com/mizuasato","detail":"https://webcatalog.circle.ms/circle/23005994"},{"name":"ＳＡＫＵＲＡＭＢＯ  ＬＡＶＩＳＨ","writer":"高峰ナダレ","genre":"創作（少年）","day":"2","location":"日-西め37ab","desc":"オリジナルイラスト系サークルです。　主に金髪とメカとバニーが好きです。","tags":"","followers":207323,"handle":"nadare3nWMM","twitter":"https://twitter.com/nadare3nWMM","detail":"https://webcatalog.circle.ms/circle/23015086"},{"name":"舐めた犬","writer":"舐めた犬","genre":"評論・情報","day":"2","location":"日-南ａ45ab","desc":"舐めた犬の本やぬいぐるみを頒布します。","tags":"","followers":207215,"handle":"nametainu","twitter":"https://twitter.com/nametainu","detail":"https://webcatalog.circle.ms/circle/23011255"},{"name":"RE:moon","writer":"ねむりねむ","genre":"創作（少年）","day":"2","location":"日-西め32ab","desc":"新刊は「隣の席の女の子」シリーズのVol.11を予定しています。夏らしい新刊セットや新作グッズも制作予定！よろしくお願いいたします！","tags":"イラスト、オリジナル、学生、黒髪、女の子、制服、創作","followers":205274,"handle":"Nemuriris","twitter":"https://twitter.com/Nemuriris","detail":"https://webcatalog.circle.ms/circle/23012242"},{"name":"デジアンコ","writer":"あんこまん","genre":"男性向","day":"2","location":"日-東Ａ13ab","desc":"基本的にFGOキャラの男性向けを中心に描いております。\nショタ×おねや陵辱やビッチが大好きです。","tags":"アニメ、ゲーム、漫画","followers":203402,"handle":"anco0man","twitter":"https://twitter.com/anco0man","detail":"https://webcatalog.circle.ms/circle/23005836"},{"name":"たろうまるん","writer":"たろうまる","genre":"ウマ娘","day":"1","location":"土-東ア56ab","desc":"ミスターシービーが好きです。","tags":"ミスターシービー、ミスターシービー　ウマ娘","followers":201515,"handle":"taromarunnn","twitter":"https://twitter.com/taromarunnn","detail":"https://webcatalog.circle.ms/circle/23010538"},{"name":"醒めないお茶","writer":"","genre":"VTuber","day":"1","location":"土-東Ａ01ab","desc":"","tags":"","followers":201386,"handle":"y_k_sme","twitter":"https://twitter.com/y_k_sme","detail":"https://webcatalog.circle.ms/circle/23024577"}];
+let sortKey = "followers", sortAsc = false;
+
+const tbody = document.getElementById("tbody");
+const statusEl = document.getElementById("status");
+const emptyEl = document.getElementById("empty");
+const qInput = document.getElementById("q");
+
+const TW_ICON = '<svg viewBox="0 0 24 24"><path d="M18.9 1.7h3.3l-7.2 8.2 8.5 11.2h-6.6l-5.2-6.8-6 6.8H1.4l7.7-8.8L1 1.7h6.8l4.7 6.2zM17.7 19.1h1.8L7.4 3.5H5.5z"/></svg>';
+
+function fmt(n){ return n.toLocaleString("en-US"); }
+
+function escapeHtml(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function render(){
+  const q = qInput.value.trim().toLowerCase();
+  let rows = DATA.filter(r =>
+    !q ||
+    r.name.toLowerCase().includes(q) ||
+    r.writer.toLowerCase().includes(q) ||
+    r.genre.toLowerCase().includes(q) ||
+    (r.handle || "").toLowerCase().includes(q) ||
+    (r.desc || "").toLowerCase().includes(q) ||
+    (r.tags || "").toLowerCase().includes(q)
+  );
+  rows = rows.slice().sort((a, b) => {
+    let av = a[sortKey], bv = b[sortKey];
+    if (typeof av === "string") { av = av.toLowerCase(); bv = bv.toLowerCase(); }
+    if (av < bv) return sortAsc ? -1 : 1;
+    if (av > bv) return sortAsc ? 1 : -1;
+    return 0;
+  });
+
+  statusEl.textContent = `显示 ${rows.length} / ${DATA.length} 条`;
+  emptyEl.style.display = rows.length ? "none" : "block";
+
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td class="name">${escapeHtml(r.name)}</td>
+      <td>${escapeHtml(r.writer)}</td>
+      <td><span class="genre-chip">${escapeHtml(r.genre)}</span></td>
+      <td class="muted">${escapeHtml(r.day)} / ${escapeHtml(r.location)}</td>
+      <td><span class="clip" title="${escapeHtml(r.desc)}">${escapeHtml(r.desc)}</span></td>
+      <td><span class="clip tags" title="${escapeHtml(r.tags)}">${escapeHtml(r.tags)}</span></td>
+      <td class="followers">${fmt(r.followers)}</td>
+      <td><a class="tw-btn" href="${escapeHtml(r.twitter)}" target="_blank" rel="noopener">${TW_ICON}@${escapeHtml(r.handle)}</a></td>
+      <td>${r.detail ? `<a class="detail-link" href="${escapeHtml(r.detail)}" target="_blank" rel="noopener">详情页 &#8599;</a>` : ""}</td>
+    </tr>
+  `).join("");
+}
+
+document.querySelectorAll("thead th[data-key]").forEach(th => {
+  th.addEventListener("click", () => {
+    const key = th.dataset.key;
+    if (sortKey === key) { sortAsc = !sortAsc; }
+    else { sortKey = key; sortAsc = false; }
+    document.querySelectorAll("thead th").forEach(x => x.classList.remove("sorted", "asc"));
+    th.classList.add("sorted");
+    if (sortAsc) th.classList.add("asc");
+    render();
+  });
+});
+
+qInput.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

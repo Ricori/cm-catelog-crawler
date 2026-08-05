@@ -1,0 +1,10 @@
+curl 'https://webcatalog.circle.ms/api/v3/Circle/Detail/230/23002128?t=1784846396650' \
+  -H 'sec-ch-ua-platform: "Windows"' \
+  -H 'authorization: Bearer y4KR6hn-stQa7mj0FKN9AGKY0Ilv4UlzzQVPWy6YJRk' \
+  -H 'Referer: https://webcatalog.circle.ms/circle/23002128?t=1784846396650' \
+  -H 'sec-ch-ua: "Not;A=Brand";v="8", "Chromium";v="150", "Google Chrome";v="150"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'request-id: |e2565f410ee54f1cb668f18213d93a85.b0ac7675b0bb4c80' \
+  -H 'traceparent: 00-e2565f410ee54f1cb668f18213d93a85-b0ac7675b0bb4c80-01' \
+  -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36' \
+  -H 'content-type: application/json'

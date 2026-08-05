@@ -1,0 +1,13 @@
+# 备用方案。推荐用 request.curl（见 request.curl.example），不用管这个文件。
+#
+# 接口需要 Cookie + Bearer token 两者，只给 Cookie 会 401。所以用这条路的话：
+#   1. 本文件另存为 cookie.txt，粘贴 Cookie 请求头的值（可带 "Cookie: " 前缀）
+#   2. 另外设置环境变量 CIRCLEMS_TOKEN 为 authorization 头的值
+#      PowerShell:  $env:CIRCLEMS_TOKEN = 'Bearer xxxxxxxx'
+#      （不写 "Bearer " 前缀脚本会自动补上）
+#
+# 支持多行，脚本会用空格拼接。以 # 开头的行会被忽略。
+# Cookie 也可以改用环境变量 CIRCLEMS_COOKIE。
+#
+# 示例（不是真实值）：
+# i18n_redirected=ja; .ASPXAUTH=XXXXXXXX; .AspNet.Consent=yes; .AspNetCore.Cookies=XXXXXXXX

@@ -1,0 +1,8 @@
+request.curl
+cookie.txt
+out/
+site/
+__pycache__/
+*.pyc
+.venv/
+venv/

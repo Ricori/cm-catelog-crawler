@@ -1,0 +1,25 @@
+# 把这个文件另存为 request.curl，内容整段替换成你自己抓的 curl。
+#
+# 获取方法：
+# 1. Chrome 登录后打开 https://webcatalog.circle.ms/circle/list?pay=0&favoriteMemo=0
+# 2. F12 → Network → 刷新 → 找到 Search?... 这个请求
+# 3. 右键 → Copy → Copy as cURL (bash)      ← 一定要选 bash 那个，不是 cmd
+# 4. 整段粘贴到 request.curl，直接覆盖，不用手改任何东西
+#
+# 脚本只从里面取 URL / cookie / authorization / 其它请求头；
+# page、count、t 这些参数由脚本自己生成，粘贴的是第几页无所谓。
+#
+# 凭据有时效，抓一半失效了就重新复制一份覆盖，再跑同一条命令即可续抓。
+# 本文件含登录凭据，已在 .gitignore 里，别提交、别外传。
+#
+# 下面是格式示例（凭据是假的）：
+
+curl 'https://webcatalog.circle.ms/api/v3/Circle/Search?area=&genresCsv=&blocksCsv=&canUseElectronicPayment=false&favoriteMemo=false&sort=1&page=1&isSearchCircleName=true&isSearchAuthor=true&isSearchProductInfo=true&cut=web&view=web&event_id=230&isMain=true&count=100&t=1785143400000' \
+  -H 'accept: */*' \
+  -H 'accept-language: zh-CN,zh;q=0.9' \
+  -H 'authorization: Bearer XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX' \
+  -H 'content-type: application/json' \
+  -b 'i18n_redirected=ja; .ASPXAUTH=XXXXXXXX; .AspNet.Consent=yes; .AspNetCore.Cookies=XXXXXXXX' \
+  -H 'referer: https://webcatalog.circle.ms/circle/list?pay=0&favoriteMemo=0' \
+  -H 'sec-ch-ua-platform: "Windows"' \
+  -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36'
